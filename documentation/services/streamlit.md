@@ -44,8 +44,9 @@ prise en compte au rechargement Streamlit sans rebuild.
 ## Problèmes rencontrés et solutions
 - **Problème** : la section MinIO utilise `use_column_width` (`app.py:224`).
   **Cause** : paramètre déprécié dans les versions récentes de Streamlit.
-  **Solution** : ce n'est pas bloquant avec `streamlit==1.28.2` (version épinglée) ; à
-  migrer vers `use_container_width` en cas de montée de version. `<à confirmer>`
+  **Solution** : le caractère non bloquant n'a été constaté qu'avec `streamlit==1.28.2` ;
+  le pin est désormais `streamlit==1.60.0`, la montée de version a donc eu lieu : à
+  revérifier et à migrer vers `use_container_width`. `<à confirmer>`
 - **Problème** : erreur de connexion à un service au démarrage.
   **Cause** : service non encore prêt.
   **Solution** : `streamlit` attend déjà `postgres`, `mongodb` et `ollama` en

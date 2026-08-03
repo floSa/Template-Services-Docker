@@ -41,14 +41,15 @@ Fiches détaillées : [services/](services/).
 | LLM local | Ollama | `latest` + modèle `phi4-mini:latest` |
 | Stockage objet | MinIO + client `mc` | `latest` |
 | Calcul Python | Miniconda (`continuumio/miniconda3`) | Python `3.11` (`environment.yml`) |
-| Interface web | Streamlit | `1.28.2` (`streamlit/requirements.txt`) |
+| Interface web | Streamlit | `1.60.0` (`streamlit/requirements.txt`) |
 
-Bibliothèques Python côté `streamlit` (`streamlit/requirements.txt`) : `pandas 2.1.4`,
-`sqlalchemy 2.0.23`, `psycopg2-binary 2.9.9`, `python-dotenv 1.0.0`, `pymongo 4.6.0`,
-`requests 2.31.0`, `minio 7.2.15`.
+Bibliothèques Python côté `streamlit` (`streamlit/requirements.txt`) : `pandas 2.3.3`,
+`sqlalchemy 2.0.51`, `psycopg2-binary 2.9.12`, `python-dotenv 1.2.2`, `pymongo 4.17.0`,
+`requests 2.34.2`, `minio 7.2.20`.
 
 Côté `miniconda` (`python/environment.yml`, `python/requirements.txt`) : `pandas`,
-`sqlalchemy`, `psycopg2`, `python-dotenv`, `pymongo` (versions minimales, non figées).
+`sqlalchemy`, `psycopg2`, `python-dotenv`, `pymongo` (versions minimales, non figées ;
+`pandas` est borné `>=2.3,<3`, la 3.0 n'étant pas validée sur ce template).
 
 ---
 

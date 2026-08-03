@@ -8,7 +8,7 @@ jeu de données Iris.**
 ![Python](https://img.shields.io/badge/Python-3.11_%7C_3.12-3776AB?logo=python&logoColor=white)
 ![conda](https://img.shields.io/badge/conda-miniconda3-44A833?logo=anaconda&logoColor=white)
 ![Docker Compose](https://img.shields.io/badge/Docker_Compose-3.8-2496ED?logo=docker&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.28.2-FF4B4B?logo=streamlit&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.60.0-FF4B4B?logo=streamlit&logoColor=white)
 
 > Note d'origine : « ici on trouve quelques services centralisés comme BDDs, python
 > miniconda, env cuda etc. » — ce dépôt sert de base à cloner pour démarrer un projet

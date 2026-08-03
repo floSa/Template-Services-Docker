@@ -41,9 +41,9 @@ service. Ports publiés sur l'hôte :
 
 ## Dépendances
 
-- `streamlit/requirements.txt` : versions **épinglées** (ex. `streamlit==1.28.2`).
+- `streamlit/requirements.txt` : versions **épinglées** (ex. `streamlit==1.60.0`).
 - `python/requirements.txt` / `environment.yml` : versions **minimales** non figées
-  (`pandas>=2.0.0`, ...) → builds non reproductibles.
+  (`pandas>=2.3,<3`, ...) → builds non reproductibles.
 - Images `ollama`, `minio`, `minio/mc` en `latest` → non reproductibles.
 
 ```bash
