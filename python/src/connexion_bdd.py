@@ -110,9 +110,8 @@ def insert_new_records_mongo(collection):
     """Insérer deux nouveaux enregistrements dans la collection iris"""
     
     # Récupérer l'ID maximum pour générer les nouveaux IDs
-    last_record = collection.find().sort("Id", -1).limit(1)
-    print("~~~~~~~~~~~~~~ last_record", last_record[0])
-    max_id = list(last_record)[0]["Id"] if collection.count_documents({}) > 0 else 0
+    dernier = collection.find_one(sort=[("Id", -1)])
+    max_id = dernier["Id"] if dernier else 0
     
     new_data = [
         {
@@ -148,11 +147,8 @@ def fetch_last_records_mongo(collection, limit=3):
     
     try:
         # Récupérer et trier par id décroissant
-        cursor = collection.find(
-            projection={"_id": 0, "id": 1, "sepal_length_cm": 1, 
-                       "sepal_width_cm": 1, "petal_length_cm": 1, 
-                       "petal_width_cm": 1, "species": 1}
-        ).sort("id", -1).limit(limit)
+        # Champs tels qu'importés du CSV : "Id", "SepalLengthCm"...
+        cursor = collection.find(projection={"_id": 0}).sort("Id", -1).limit(limit)
         
         records = list(cursor)
         
