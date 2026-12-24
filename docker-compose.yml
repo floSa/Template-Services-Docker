@@ -59,9 +59,9 @@ services:
     restart: unless-stopped
     environment:
       - OLLAMA_HOST=0.0.0.0:11434
-      - OLLAMA_ORIGINS=${OLLAMA_ORIGINS}
-      - OLLAMA_KEEP_ALIVE=${OLLAMA_KEEP_ALIVE}
-      - OLLAMA_DEBUG=${OLLAMA_DEBUG}
+      - OLLAMA_ORIGINS=${OLLAMA_ORIGINS:-}
+      - OLLAMA_KEEP_ALIVE=${OLLAMA_KEEP_ALIVE:-5m}
+      - OLLAMA_DEBUG=${OLLAMA_DEBUG:-false}
     deploy:
       resources:
         reservations:
