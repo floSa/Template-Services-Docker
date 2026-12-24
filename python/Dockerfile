@@ -1,5 +1,6 @@
 # python/Dockerfile
-FROM continuumio/miniconda3:latest
+# Miniforge : conda-forge par défaut, sans les canaux Anaconda (payants au-delà de 200 personnes)
+FROM condaforge/miniforge3:26.9.4-2
 WORKDIR /app
 
 # 1) Installer client PostgreSQL

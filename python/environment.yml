@@ -1,8 +1,8 @@
 # python/environment.yml
 name: mon_env_test
 channels:
-  - defaults
   - conda-forge
+  - nodefaults
 dependencies:
   - python=3.12
   # borne haute sur pandas : la 3.0 est une majeure non validee sur ce template
