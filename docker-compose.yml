@@ -1,5 +1,5 @@
-version: '3.8'
-
+# Les ports ne sont ouverts que sur cette machine (127.0.0.1). Pour les ouvrir au réseau,
+# mettre BIND_ADDR dans .env, après avoir mis de vrais mots de passe.
 services:
   postgres:
     image: postgres:15
@@ -12,7 +12,7 @@ services:
     env_file:
       - .env
     ports:
-      - "${POSTGRES_PORT}:5432"
+      - "${BIND_ADDR:-127.0.0.1}:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
@@ -36,7 +36,7 @@ services:
     env_file:
       - .env
     ports:
-      - "${MONGO_PORT}:27017"
+      - "${BIND_ADDR:-127.0.0.1}:${MONGO_PORT:-27017}:27017"
     volumes:
       - mongodb_data:/data/db
       - ./mongo:/docker-entrypoint-initdb.d
@@ -65,7 +65,7 @@ services:
               count: 1
               capabilities: [gpu]
     ports:
-      - "${OLLAMA_PORT}:11434"
+      - "${BIND_ADDR:-127.0.0.1}:${OLLAMA_PORT:-11434}:11434"
     volumes:
       - ollama_data:/root/.ollama
       - ./ollama/entrypoint.sh:/entrypoint.sh:ro
@@ -109,7 +109,7 @@ services:
     env_file:
       - .env
     ports:
-      - "${STREAMLIT_PORT}:8501"
+      - "${BIND_ADDR:-127.0.0.1}:${STREAMLIT_PORT:-8501}:8501"
     volumes:
       - ./streamlit/src:/app/src
     networks:
@@ -133,8 +133,8 @@ services:
     container_name: minio_server
     restart: always
     ports:
-      - "${MINIO_PORT}:9000"     # accès API S3
-      - "9001:9001"              # console web MinIO
+      - "${BIND_ADDR:-127.0.0.1}:${MINIO_PORT:-9000}:9000"   # API S3
+      - "${BIND_ADDR:-127.0.0.1}:${MINIO_CONSOLE_PORT:-9001}:9001"   # console web
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
