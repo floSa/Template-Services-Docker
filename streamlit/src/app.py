@@ -6,6 +6,7 @@ from sqlalchemy import create_engine, text
 from dotenv import load_dotenv
 import requests
 import json
+from urllib.parse import quote
 from minio import Minio
 import io
 
@@ -58,7 +59,7 @@ elif option == "PostgreSQL":
 
     try:
         # Connexion
-        db_url = os.getenv("DATABASE_URL") or f"postgresql://{os.getenv('POSTGRES_USER')}:{os.getenv('POSTGRES_PASSWORD')}@{os.getenv('POSTGRES_HOST', 'localhost')}:{os.getenv('POSTGRES_PORT')}/{os.getenv('POSTGRES_DB')}"
+        db_url = os.getenv("DATABASE_URL") or f"postgresql://{quote(os.getenv('POSTGRES_USER', ''), safe='')}:{quote(os.getenv('POSTGRES_PASSWORD', ''), safe='')}@{os.getenv('POSTGRES_HOST', 'localhost')}:{os.getenv('POSTGRES_PORT')}/{os.getenv('POSTGRES_DB')}"
         engine = create_engine(db_url)
 
         # Formulaire d'insertion
@@ -107,7 +108,7 @@ elif option == "MongoDB":
 
     try:
         # Connexion
-        mongo_uri = f"mongodb://{os.getenv('MONGO_ROOT_USERNAME')}:{os.getenv('MONGO_ROOT_PASSWORD')}@{os.getenv('MONGO_HOST')}:{os.getenv('MONGO_PORT')}?authSource=admin"
+        mongo_uri = f"mongodb://{quote(os.getenv('MONGO_ROOT_USERNAME', ''), safe='')}:{quote(os.getenv('MONGO_ROOT_PASSWORD', ''), safe='')}@{os.getenv('MONGO_HOST')}:{os.getenv('MONGO_PORT')}?authSource=admin"
         client = pymongo.MongoClient(mongo_uri)
         db = client[os.getenv("MONGO_DB")]
         collection = db["iris"]

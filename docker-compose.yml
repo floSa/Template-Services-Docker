@@ -160,8 +160,8 @@ services:
       - ./minio/images:/images:ro    # dossier local d'images
       - ./minio/init/init.sh:/init.sh:ro
     environment:
-      # alias 'local' pointant vers MinIO (auth + host)
-      MC_HOST_local: "http://${MINIO_ROOT_USER}:${MINIO_ROOT_PASSWORD}@minio:9000"
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
       BUCKET_NAME: "${MINIO_BUCKET_NAME:-my-bucket}"
     entrypoint: ["/bin/sh", "/init.sh"]
     networks:

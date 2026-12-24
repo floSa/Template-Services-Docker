@@ -4,6 +4,7 @@ import os
 import pandas as pd
 import sys
 from datetime import datetime
+from urllib.parse import quote
 
 ##### PostgreSQL #####
 
@@ -22,7 +23,7 @@ def get_db_connection():
         print("ERREUR : Variables d'environnement manquantes (POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_PORT, POSTGRES_DB)")
         sys.exit(1)
     
-    connection_url = f'postgresql://{user}:{password}@{host}:{port}/{database}'
+    connection_url = f'postgresql://{quote(user, safe="")}:{quote(password, safe="")}@{host}:{port}/{database}'
     
     try:
         engine = create_engine(connection_url, echo=False)
@@ -93,7 +94,7 @@ def get_mongo_connection():
         print("ERREUR : Variables d'environnement manquantes")
         sys.exit(1)
     
-    connection_url = f"mongodb://{user}:{password}@{host}:{port}/{database}?authSource=admin"
+    connection_url = f"mongodb://{quote(user, safe='')}:{quote(password, safe='')}@{host}:{port}/{database}?authSource=admin"
     
     try:
         client = MongoClient(connection_url)
