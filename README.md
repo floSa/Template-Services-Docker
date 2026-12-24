@@ -141,7 +141,7 @@ Template-services-docker/
 | MongoDB 7 | Base documentaire | SSPL |
 | Ollama | Serveur LLM local | MIT |
 | Modèle `phi4-mini` (Microsoft) | Modèle de langage | MIT `<à confirmer>` |
-| MinIO | Stockage objet S3 | AGPL-3.0 |
+| Silo (suite de MinIO) | Stockage objet S3 | AGPL-3.0 |
 | MinIO Client (`mc`) | Client S3 d'init | AGPL-3.0 |
 | Miniconda (`continuumio/miniconda3`) | Env Python | BSD-3-Clause (conda) — canaux Anaconda soumis à leurs propres conditions `<à confirmer>` |
 | Python 3.12 (`slim`) | Runtime Streamlit | PSF License |

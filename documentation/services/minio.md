@@ -9,7 +9,7 @@ Streamlit. Le bucket et les images initiales sont chargés par le job `mc-client
 ## Container(s)
 | Container | Image | Port interne | Port exposé | Rôle |
 |---|---|---|---|---|
-| `minio_server` | `minio/minio:latest` | `9000` (API) / `9001` (console) | `${MINIO_PORT}` (`9000`) + `9001` | Serveur objet + console |
+| `minio_server` | `pgsty/silo:RELEASE.2026-08-06T00-00-00Z` | `9000` (API) / `9001` (console) | `${MINIO_PORT}` (`9000`) + `9001` | Serveur objet + console |
 
 Commande : `server /data --console-address ":9001"`.
 

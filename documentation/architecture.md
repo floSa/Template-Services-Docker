@@ -26,8 +26,8 @@ condition: service_healthy`).
 | `ollama` | `ollama/ollama:latest` | `11434` | `${OLLAMA_PORT}` (`11434`) | Serveur LLM local (GPU), modèle `phi4-mini:latest` |
 | `miniconda` | build `./python` (`continuumio/miniconda3`) | — | — (aucun port) | Conteneur de calcul Python, exécute `connexion_bdd.py` |
 | `streamlit` | build `./streamlit` (`python:3.12-slim`) | `8501` | `${STREAMLIT_PORT}` (`8501`) | Interface web de test des services |
-| `minio` | `minio/minio:latest` | `9000` / `9001` | `${MINIO_PORT}` (`9000`) + `9001` | Stockage objet S3 + console web |
-| `mc-client-init` | `minio/mc:latest` | — | — | Job one-shot : crée le bucket et charge les images |
+| `minio` | `pgsty/silo:RELEASE.2026-08-06T00-00-00Z` | `9000` / `9001` | `${MINIO_PORT}` (`9000`) + `9001` | Stockage objet S3 + console web |
+| `mc-client-init` | `pgsty/silo:RELEASE.2026-08-06T00-00-00Z` | — | — | Job one-shot : crée le bucket et charge les images |
 
 Fiches détaillées : [services/](services/).
 
@@ -39,7 +39,7 @@ Fiches détaillées : [services/](services/).
 | Base relationnelle | PostgreSQL | `15` (image `postgres:15`) |
 | Base documentaire | MongoDB | `7` (image `mongo:7`) |
 | LLM local | Ollama | `latest` + modèle `phi4-mini:latest` |
-| Stockage objet | MinIO + client `mc` | `latest` |
+| Stockage objet | Silo (suite de MinIO) + client `mc` | `RELEASE.2026-08-06T00-00-00Z` |
 | Calcul Python | Miniconda (`continuumio/miniconda3`) | Python `3.11` (`environment.yml`) |
 | Interface web | Streamlit | `1.60.0` (`streamlit/requirements.txt`) |
 
@@ -171,6 +171,6 @@ principaux :
 | Secrets versionnés | `.env` avec mots de passe est présent dans le dépôt ; pas de `.env.example` | Ajouter `.env` au `.gitignore`, fournir un `.env.example` sans secret |
 | `.env` doublon | La ligne `MINIO_PORT=9000` est présente deux fois (`.env:31-32`) | Supprimer le doublon (sans effet fonctionnel) |
 | GPU obligatoire | Ollama réserve un GPU NVIDIA (`docker-compose.yml:60-66`) | Documenter un profil CPU ou rendre la réservation optionnelle |
-| Versions `latest` | `ollama`, `minio`, `minio/mc` en `latest` | Épingler des tags pour la reproductibilité |
+| Versions `latest` | `ollama` en `latest` | Épingler des tags pour la reproductibilité |
 | Pas de tests | Aucune suite de tests automatisés dans le dépôt | Ajouter des tests d'intégration (connexion aux 4 services) |
 | Idempotence init SQL | `postgres/init.sql` ne s'exécute qu'au **premier** démarrage (volume vide) | Documenté ; recréer le volume pour réinitialiser |

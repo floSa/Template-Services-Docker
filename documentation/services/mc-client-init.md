@@ -8,7 +8,7 @@ un service permanent (`restart: "no"`).
 ## Structure du Service
 | Élément | Rôle |
 |---|---|
-| Image `minio/mc:latest` | Client MinIO (`mc`) |
+| Image `pgsty/silo:RELEASE.2026-08-06T00-00-00Z` | Client MinIO (`mc`) |
 | `minio/init/init.sh` | Script d'amorçage (monté en `/init.sh`, lecture seule) |
 | `minio/images/` | Images locales copiées vers le bucket (monté en `/images`, lecture seule) |
 
