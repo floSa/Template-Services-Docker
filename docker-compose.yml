@@ -91,11 +91,16 @@ services:
       - .env
     volumes:
       - ./python/src:/app/src
+    # Entre conteneurs : nom du service et port interne. Les *_PORT de .env ne
+    # changent que le port ouvert sur la machine.
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      MONGO_HOST: mongodb
+      MONGO_PORT: "27017"
     networks:
       - app-network
     depends_on:
-      ollama:
-        condition: service_healthy
       postgres:
         condition: service_healthy
       mongodb:
@@ -114,10 +119,20 @@ services:
       - "${BIND_ADDR:-127.0.0.1}:${STREAMLIT_PORT:-8501}:8501"
     volumes:
       - ./streamlit/src:/app/src
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      MONGO_HOST: mongodb
+      MONGO_PORT: "27017"
+      MINIO_HOST: minio
+      MINIO_PORT: "9000"
+      MINIO_BUCKET_NAME: ${MINIO_BUCKET_NAME:-my-bucket}
+      OLLAMA_URL: http://ollama:11434
     networks:
       - app-network
+    # Pas de dépendance à ollama : sans lui, seule sa page affiche une erreur.
     depends_on:
-      ollama:
+      minio:
         condition: service_healthy
       postgres:
         condition: service_healthy
