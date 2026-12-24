@@ -147,7 +147,7 @@ services:
       retries: 3
 
   minio:
-    image: pgsty/silo:RELEASE.2026-08-06T00-00-00Z@sha256:29a498b24669cae1fed11c1a2fb2b3d73c68829a0a9c0b14e71b386671d38fac   # MinIO n'est plus publié ; Silo reprend ses données telles quelles
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z@sha256:e4c99e238f95c277084ff4ea3d1767cda5cd53739d1405d86f5bb6cfa5022d8f   # MinIO n'est plus publié ; Silo reprend ses données telles quelles
     container_name: minio_server
     restart: always
     ports:
@@ -168,7 +168,7 @@ services:
       retries: 5
 
   mc-client-init:
-    image: pgsty/silo:RELEASE.2026-08-06T00-00-00Z@sha256:29a498b24669cae1fed11c1a2fb2b3d73c68829a0a9c0b14e71b386671d38fac
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z@sha256:e4c99e238f95c277084ff4ea3d1767cda5cd53739d1405d86f5bb6cfa5022d8f
     container_name: mc_client_init
     restart: "no"                # ne pas relancer une fois terminé
     depends_on:
