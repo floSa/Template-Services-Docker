@@ -5,12 +5,13 @@ channels:
   - nodefaults
 dependencies:
   - python=3.12
-  # borne haute sur pandas : la 3.0 est une majeure non validee sur ce template
-  - pandas>=2.3,<3
-  - sqlalchemy>=2.0.51
-  - psycopg2>=2.9.12
-  - python-dotenv>=1.2.2
-  - pymongo>=4.17.0
+  # Versions figées, les mêmes que le service streamlit. Sans borne, SQLAlchemy 2.1
+  # s'installe et cherche le pilote psycopg 3, absent : le script ne démarre plus.
+  - pandas=2.3.3
+  - sqlalchemy=2.0.51
+  - psycopg2=2.9
+  - python-dotenv=1.2
+  - pymongo=4.17
   - pip
   - pip:
       # si vous avez des paquets pip non présents dans conda

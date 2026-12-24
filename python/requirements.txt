@@ -1,6 +1,6 @@
 # borne haute sur pandas : la 3.0 est une majeure non validee sur ce template
 pandas>=2.3,<3
-sqlalchemy>=2.0.51
+sqlalchemy>=2.0.51,<2.1
 psycopg2-binary>=2.9.12
 python-dotenv>=1.2.2
 pymongo>=4.17.0
