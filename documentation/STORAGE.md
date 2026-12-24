@@ -1,65 +1,46 @@
-# Stockage — Template-services-docker
+# Données
 
-Le template embarque **quatre stores** de natures différentes. Ce document récapitule ce
-qui est persisté, où, et comment c'est initialisé.
+## 1. Où elles vivent
 
----
-
-## 1. Vue d'ensemble
-
-| Store | Type | Service | Persistance | Donnée de démo |
-|---|---|---|---|---|
-| PostgreSQL | Relationnel (SQL) | `postgres` | volume `postgres_data` | Table `iris` |
-| MongoDB | Documentaire (NoSQL) | `mongodb` | volume `mongodb_data` | Collection `iris` |
-| MinIO | Objet (S3) | `minio` | bind mount `./minio/data` | Bucket `my-bucket` + images |
-| Ollama | Modèles LLM | `ollama` | volume `ollama_data` | Modèle `phi4-mini:latest` |
+| Service | Emplacement | Sauvegardé |
+|---|---|---|
+| `postgres` | volume `postgres_data` | ✅ |
+| `mongodb` | volume `mongodb_data` | ✅ |
+| `minio` | dossier `./minio/data` | ✅ |
+| `ollama` | volume `ollama_data` | ❌ (les modèles se retéléchargent) |
 
 ---
 
-## 2. PostgreSQL
+## 2. Sauvegarder et restaurer
 
-- **Chemin persistant** : volume `postgres_data` → `/var/lib/postgresql/data`.
-- **Initialisation** (premier démarrage, volume vide) : `postgres/init.sql` crée la table
-  `iris` puis `COPY` depuis `postgres/Iris.csv` (`150` lignes).
-- **Schéma** : voir [services/postgres.md](services/postgres.md).
-- **Attention** : les scripts `/docker-entrypoint-initdb.d/` ne s'exécutent **qu'au premier
-  boot** (BDD vide). Pour rejouer l'init : `docker compose down -v` puis `up` (détruit les
-  données).
-
-## 3. MongoDB
-
-- **Chemin persistant** : volume `mongodb_data` → `/data/db`.
-- **Initialisation** : `mongo/mongo-init.sh` exécute `mongoimport` de `mongo/Iris.csv`
-  (`--headerline`) dans la collection `iris` de la base `${MONGO_DB}` (`iris_db`).
-- **Format document** : clés PascalCase (`Id`, `SepalLengthCm`, ...).
-
-## 4. MinIO (stockage objet)
-
-- **Chemin persistant** : bind mount `./minio/data` → `/data`. Contrairement aux deux
-  BDD, les données vivent **directement dans l'arborescence du dépôt**.
-- **État préexistant** : le dépôt contient déjà un store MinIO amorcé
-  (`minio/data/.minio.sys/`, bucket `my-bucket`, images `Image1.png`, `images/image1.jpg`,
-  `images/image2.jpg`).
-- **Initialisation applicative** : le job `mc-client-init` (re)crée le bucket
-  `${MINIO_BUCKET_NAME}` et y copie `minio/images/`. Voir
-  [services/mc-client-init.md](services/mc-client-init.md).
-- **Attention** : committer `minio/data/` versionne des fichiers internes MinIO (métadonnées
-  `xl.meta`) — à envisager d'ajouter au `.gitignore`.
-
-## 5. Ollama (modèles)
-
-- **Chemin persistant** : volume `ollama_data` → `/root/.ollama`.
-- **Contenu** : modèles téléchargés (`phi4-mini:latest`), conservés entre redémarrages
-  pour éviter un re-téléchargement (`~1–3 Go` selon le modèle, `<à confirmer>`).
-
----
-
-## 6. Réinitialisation
+La pile doit tourner.
 
 ```bash
-# Tout remettre à zéro (SUPPRIME les volumes nommés : Postgres, Mongo, Ollama) :
-docker compose down -v
-
-# Attention : ./minio/data étant un bind mount, il n'est PAS supprimé par `down -v`.
-# Pour réinitialiser MinIO, vider manuellement ./minio/data (hors .minio.sys si besoin).
+./outils/sauvegarder.sh
+./outils/restaurer.sh sauvegardes/AAAA-MM-JJ_HHMMSS
 ```
+
+| Fichier produit | Contenu |
+|---|---|
+| `postgres.sql` | La base `POSTGRES_DB` (`pg_dump`) |
+| `mongodb.archive.gz` | La base `MONGO_DB` (`mongodump`) |
+| `minio/` | Les objets de tous les buckets |
+
+La restauration **remplace** les tables et collections sauvegardées, et écrase les objets de
+même nom sans supprimer les autres.
+
+Non couvert : les autres bases, les comptes, les règles et versions des buckets. Les
+sauvegardes restent sur la même machine : les copier ailleurs.
+
+Essai du 24/12/2026 : sauvegarde, destruction des volumes et des buckets, restauration ; les
+mêmes 155 lignes, 155 documents et 3 objets sont revenus.
+
+---
+
+## 3. Remise à zéro
+
+```bash
+docker compose down -v        # efface les volumes postgres, mongodb et ollama
+```
+
+`./minio/data` est un dossier : `down -v` ne le touche pas. Le vider depuis la console S3.

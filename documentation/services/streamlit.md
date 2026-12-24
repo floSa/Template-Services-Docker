@@ -1,57 +1,16 @@
 # streamlit
 
-## Présentation du service
-Interface web de **test et démonstration** des autres services. C'est la seule façade
-visible par l'utilisateur : elle regroupe, dans une même application, un accès à
-PostgreSQL, MongoDB, Ollama et MinIO via une barre latérale de navigation.
+Page de vérification, image construite depuis [streamlit/](../../streamlit/), conteneur
+`streamlit_app`, http://localhost:8501.
 
-Concrètement, l'app joue le rôle de « tableau de bord de vérification » du template :
-depuis le navigateur, on insère et affiche des lignes Iris dans chaque base, on dialogue
-avec le LLM local, et on parcourt/téléverse des images dans le stockage objet — sans
-écrire une ligne de code.
+| Section | Ce qu'elle fait |
+|---|---|
+| Accueil | Liste les réglages reçus, mots de passe masqués |
+| PostgreSQL, MongoDB | Insère une ligne, affiche les cinq dernières |
+| Ollama | Liste les modèles, envoie une question |
+| MinIO | Affiche les trois dernières images, envoie un fichier |
 
-## Accès au service
-- URL : `http://localhost:8501` (port `${STREAMLIT_PORT}` = `8501`).
-- Image construite depuis `streamlit/Dockerfile` (`python:3.12-slim`).
-- Container : `streamlit_app`.
-- Sonde : `GET /healthz`.
+Le code est monté dans le conteneur : une modification de `app.py` se voit au rechargement.
+Les bibliothèques sont figées dans [requirements.txt](../../streamlit/requirements.txt).
 
-## Structure et définition des données
-Code : `streamlit/src/app.py`. Sections (barre latérale) :
-
-| Section | Ce qu'elle fait | Service ciblé |
-|---|---|---|
-| Accueil | Affiche les variables d'environnement détectées | — |
-| PostgreSQL | Formulaire d'insertion + affichage des 5 dernières lignes `iris` | `postgres` |
-| MongoDB | Formulaire d'insertion + affichage des 5 derniers documents `iris` | `mongodb` |
-| Ollama | Sélection de modèle + chat (`/api/tags`, `/api/generate`) | `ollama` |
-| MinIO | Affiche les 3 dernières images du bucket + upload | `minio` |
-
-Variables d'environnement utilisées (via `.env`) : `DATABASE_URL` /
-`POSTGRES_*`, `MONGO_*`, `OLLAMA_URL` (défaut `http://ollama:11434`),
-`MINIO_HOST`/`MINIO_PORT`/`MINIO_ROOT_USER`/`MINIO_ROOT_PASSWORD`/`MINIO_BUCKET_NAME`.
-
-## Commandes utiles
-```bash
-docker compose up -d --build streamlit
-docker compose logs -f streamlit
-# rebuild après modif des dépendances :
-docker compose build streamlit
-```
-Le code est monté à chaud (`./streamlit/src:/app/src`) : une modification de `app.py` est
-prise en compte au rechargement Streamlit sans rebuild.
-
-## Problèmes rencontrés et solutions
-- **Problème** : la section MinIO utilise `use_column_width` (`app.py:224`).
-  **Cause** : paramètre déprécié dans les versions récentes de Streamlit.
-  **Solution** : le caractère non bloquant n'a été constaté qu'avec `streamlit==1.28.2` ;
-  le pin est désormais `streamlit==1.60.0`, la montée de version a donc eu lieu : à
-  revérifier et à migrer vers `use_container_width`. `<à confirmer>`
-- **Problème** : erreur de connexion à un service au démarrage.
-  **Cause** : service non encore prêt.
-  **Solution** : `streamlit` attend déjà `postgres`, `mongodb` et `ollama` en
-  `service_healthy` ; vérifier les logs du service concerné si l'erreur persiste.
-
-## Dépendances / Port
-Dépend de `ollama`, `postgres`, `mongodb` (`condition: service_healthy`). Port exposé :
-`8501`. Dépendances Python figées dans `streamlit/requirements.txt`.
+Contrôle de santé : `GET /_stcore/health`.
