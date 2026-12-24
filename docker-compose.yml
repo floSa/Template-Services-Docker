@@ -4,6 +4,7 @@ services:
   postgres:
     image: postgres:15.20
     container_name: postgres_db
+    mem_limit: ${POSTGRES_MEM:-1g}
     restart: always
     environment:
       - POSTGRES_USER=${POSTGRES_USER}
@@ -29,6 +30,7 @@ services:
   mongodb:
     image: mongo:7.0.50
     container_name: mongodb_db
+    mem_limit: ${MONGO_MEM:-2g}
     restart: always
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
@@ -53,6 +55,7 @@ services:
   ollama:
     image: ollama/ollama:0.40.25
     container_name: ollama-server
+    mem_limit: ${OLLAMA_MEM:-8g}
     restart: unless-stopped
     environment:
       - OLLAMA_HOST=0.0.0.0:11434
@@ -86,6 +89,7 @@ services:
       context: ./python
       dockerfile: Dockerfile
     container_name: miniconda_app
+    mem_limit: ${PYTHON_MEM:-2g}
     restart: always
     env_file:
       - .env
@@ -112,6 +116,7 @@ services:
       context: ./streamlit
       dockerfile: Dockerfile
     container_name: streamlit_app
+    mem_limit: ${STREAMLIT_MEM:-1g}
     restart: always
     env_file:
       - .env
@@ -149,6 +154,7 @@ services:
   minio:
     image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z@sha256:e4c99e238f95c277084ff4ea3d1767cda5cd53739d1405d86f5bb6cfa5022d8f   # MinIO n'est plus publié ; Silo reprend ses données telles quelles
     container_name: minio_server
+    mem_limit: ${MINIO_MEM:-1g}
     restart: always
     ports:
       - "${BIND_ADDR:-127.0.0.1}:${MINIO_PORT:-9000}:9000"   # API S3
@@ -170,6 +176,7 @@ services:
   mc-client-init:
     image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z@sha256:e4c99e238f95c277084ff4ea3d1767cda5cd53739d1405d86f5bb6cfa5022d8f
     container_name: mc_client_init
+    mem_limit: 256m
     restart: "no"                # ne pas relancer une fois terminé
     depends_on:
       minio:
