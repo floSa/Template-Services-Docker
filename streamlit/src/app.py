@@ -36,16 +36,22 @@ if option == "Accueil":
     st.subheader("🏠 Accueil")
     st.write("Bienvenue dans l'application. Utilisez la sidebar pour accéder aux différentes sections.")
     
+    def valeur_affichee(var):
+        valeur = os.getenv(var)
+        if not valeur:
+            return "❌ Non défini"
+        return "défini (masqué)" if var.endswith("PASSWORD") else valeur
+
     st.subheader("🔧 Variables d'environnement détectées")
     cols = st.columns(2)
     with cols[0]:
         st.write("**PostgreSQL**")
         for var in ['POSTGRES_USER', 'POSTGRES_PASSWORD', 'POSTGRES_DB', 'POSTGRES_PORT']:
-            st.write(f"- {var}: {os.getenv(var, '❌ Non défini')}")
+            st.write(f"- {var}: {valeur_affichee(var)}")
     with cols[1]:
         st.write("**MongoDB**")
         for var in ['MONGO_ROOT_USERNAME', 'MONGO_ROOT_PASSWORD', 'MONGO_DB', 'MONGO_PORT']:
-            st.write(f"- {var}: {os.getenv(var, '❌ Non défini')}")
+            st.write(f"- {var}: {valeur_affichee(var)}")
 
 elif option == "PostgreSQL":
     st.subheader("🐘 PostgreSQL : Insertion et affichage")
