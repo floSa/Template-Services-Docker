@@ -98,7 +98,7 @@ elif option == "PostgreSQL":
                        petal_length_cm, petal_width_cm, species
                 FROM iris ORDER BY id DESC LIMIT 5
             """, engine)
-            st.dataframe(df, use_container_width=True)
+            st.dataframe(df, width="stretch")
 
     except Exception as e:
         st.error(f"❌ Erreur PostgreSQL : {e}")
@@ -146,7 +146,7 @@ elif option == "MongoDB":
             docs = collection.find({}, {"_id": 0}).sort("Id", -1).limit(5)
             df = pd.DataFrame(list(docs))
             if not df.empty:
-                st.dataframe(df, use_container_width=True)
+                st.dataframe(df, width="stretch")
             else:
                 st.info("Aucun document trouvé.")
 
@@ -228,7 +228,7 @@ elif option == "Minio":
                     col.image(
                         io.BytesIO(image_data),
                         caption=obj.object_name,
-                        use_column_width=True
+                        width="stretch"
                     )
             else:
                 st.info("Aucune image dans le bucket.")
